@@ -1,0 +1,231 @@
+/* Estilos generales */
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f3f4f6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #111827;
+    color: #f9fafb;
+    padding: 0.75rem 0;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-right {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.nav-user {
+    font-size: 0.85rem;
+    color: #e5e7eb;
+}
+
+/* Tarjeta principal */
+.card {
+    background-color: #ffffff;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1),
+                0 4px 6px -4px rgba(0,0,0,0.1);
+}
+
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+.card p {
+    margin-bottom: 0.5rem;
+}
+
+/* Lista de tareas */
+.task-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 1rem;
+}
+
+.task-item {
+    padding: 0.8rem 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    margin-bottom: 0.75rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Colores por estado */
+.task-pendiente {
+    border-left: 6px solid #fbbf24; /* amarillo */
+}
+
+.task-en_progreso {
+    border-left: 6px solid #3b82f6; /* azul */
+}
+
+.task-completada {
+    border-left: 6px solid #10b981; /* verde */
+    opacity: 0.75;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.task-meta {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+/* Formularios */
+form {
+    margin-top: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.4rem;
+    border: 1px solid #d1d5db;
+    font: inherit;
+}
+
+/* Botones */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: #f9fafb;
+    margin-right: 0.5rem;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secondary {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+.btn-secondary:hover {
+    background-color: #d1d5db;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #f9fafb;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #b91c1c;
+}
+
+.btn-sm {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* Formularios inline (logout, eliminar) */
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+/* Mensajes flash */
+.flash-container {
+    margin-bottom: 1rem;
+}
+
+.flash {
+    padding: 0.7rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.flash-success {
+    background-color: #10b981;
+}
+
+.flash-info {
+    background-color: #3b82f6;
+}
+
+.flash-danger {
+    background-color: #dc2626;
+}
+
+/* Footer */
+.footer {
+    margin-top: 2rem;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #6b7280;
+}

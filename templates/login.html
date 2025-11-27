@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Iniciar sesión</h2>
+    <p>Accede a tu gestor de tareas.</p>
+
+    {% if error %}
+        <p style="color: #dc2626;">{{ error }}</p>
+    {% endif %}
+
+    <form method="post">
+        <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" required placeholder="tucorreo@ejemplo.com">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+
+        <button type="submit" class="btn-primary">Entrar</button>
+        <a href="{{ url_for('register') }}" class="btn-secondary">Crear cuenta</a>
+    </form>
+</section>
+{% endblock %}

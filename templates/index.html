@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Bienvenido al panel de tareas de Yeison </h2>
+    <p>Esta es la página principal de tu gestor de tareas.</p>
+
+    <a href="{{ url_for('new_task') }}" class="btn-primary btn-icon">
+        ➕ Crear tarea
+    </a>
+
+    <hr>
+
+    <h3>Tus tareas</h3>
+
+    {% if tasks and tasks|length > 0 %}
+        <ul class="task-list">
+            {% for task in tasks %}
+                <li class="task-item task-{{ task['status'] }}">
+                    <div class="task-header">
+                        <h4>{{ task["title"] }}</h4>
+
+                        <div class="task-actions">
+                            <a href="{{ url_for('edit_task', task_id=task['id']) }}" class="btn-secondary btn-sm btn-icon">
+                                ✏️ Editar
+                            </a>
+
+                            <form action="{{ url_for('delete_task', task_id=task['id']) }}" method="post" class="inline-form">
+                                <button type="submit" class="btn-danger btn-sm btn-icon" onclick="return confirm('¿Seguro que deseas eliminar esta tarea?');">
+                                    🗑️ Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    {% if task["description"] %}
+                        <p>{{ task["description"] }}</p>
+                    {% endif %}
+
+                    <p class="task-meta">
+                        Estado: <strong>{{ task["status"] }}</strong>
+                        {% if task["due_date"] %}
+                            | Fecha límite: {{ task["due_date"] }}
+                        {% endif %}
+                    </p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aún no tienes tareas. Crea tu primera tarea con el botón de arriba ✨</p>
+    {% endif %}
+</section>
+{% endblock %}

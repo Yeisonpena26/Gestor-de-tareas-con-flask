@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+    <h2>Crear nueva tarea 📝</h2>
+    <p>Completa la información de tu nueva tarea.</p>
+
+    <form method="post">
+        <div class="form-group">
+            <label for="title">Título *</label>
+            <input type="text" id="title" name="title" required placeholder="Ej: Estudiar Flask">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" rows="3" placeholder="Detalles de la tarea (opcional)"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="due_date">Fecha límite</label>
+            <input type="date" id="due_date" name="due_date">
+        </div>
+
+        <button type="submit" class="btn-primary">Guardar tarea</button>
+        <a href="{{ url_for('home') }}" class="btn-secondary">Cancelar</a>
+    </form>
+</section>
+{% endblock %}
